@@ -1,0 +1,11 @@
+{
+  "name": "test-tick",
+  "private": true,
+  "description": "Chrome extension that ticks the Viewed box on test files in GitHub pull requests",
+  "license": "MIT",
+  "scripts": {
+    "test": "node --test",
+    "icons": "python tools/make-icons.py",
+    "package": "sh tools/package.sh"
+  }
+}

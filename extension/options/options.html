@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Test Tick settings</title>
+  <link rel="stylesheet" href="options.css">
+</head>
+<body>
+  <main>
+    <header>
+      <img src="../icons/icon48.png" width="40" height="40" alt="">
+      <div>
+        <h1>Test Tick</h1>
+        <p class="lead">Ticks the <b>Viewed</b> box on the test files in a GitHub pull request, so you can review the production code first.</p>
+      </div>
+    </header>
+
+    <section>
+      <h2>How to use it</h2>
+      <p>Open a pull request's <b>Files changed</b> tab, then click the Test Tick icon in the toolbar or press <kbd id="shortcut">Alt+Shift+V</kbd>. <button type="button" class="link" id="change-shortcut">Change the shortcut</button></p>
+      <p class="hint">You need to be signed in to GitHub: the Viewed boxes only appear for signed-in users.</p>
+    </section>
+
+    <section>
+      <h2>Run automatically</h2>
+      <label class="check">
+        <input type="checkbox" id="autoRun">
+        <span>Run when a pull request's file list opens</span>
+      </label>
+      <p class="hint">Asks for access to github.com, which Test Tick needs to notice you've opened a pull request. Switching this off gives the access back. Each pull request is done once per tab; use the button to run it again. Takes effect on GitHub tabs opened or reloaded afterwards.</p>
+    </section>
+
+    <section>
+      <h2>What counts as a test</h2>
+      <div id="languages" class="grid"></div>
+      <label class="check">
+        <input type="checkbox" id="includeTestDirs">
+        <span>Anything in a test folder <span class="examples">tests/, test/, __tests__/, spec/, specs/, testing/</span></span>
+      </label>
+
+      <label for="extraPatterns" class="field-label">Extra patterns</label>
+      <p class="hint">One regular expression per line, matched against the file's path, ignoring case. For example <code>\.feature$</code> or <code>^fixtures/</code>.</p>
+      <textarea id="extraPatterns" rows="4" spellcheck="false" autocomplete="off"></textarea>
+      <ul id="patternErrors" class="errors" hidden></ul>
+
+      <label for="tryPath" class="field-label">Check a path</label>
+      <div class="try">
+        <input type="text" id="tryPath" placeholder="src/orders/service_test.go" spellcheck="false" autocomplete="off">
+        <span id="tryResult" aria-live="polite"></span>
+      </div>
+    </section>
+
+    <section>
+      <h2>Preview</h2>
+      <label class="check">
+        <input type="checkbox" id="previewOnly">
+        <span>Preview only: count the test files Test Tick would tick, and tick nothing</span>
+      </label>
+      <p class="hint">The files it would tick are listed in the browser's developer console.</p>
+    </section>
+
+    <details>
+      <summary>Advanced</summary>
+      <label for="delayMs" class="field-label">Pause between ticks (milliseconds)</label>
+      <p class="hint">Each tick is a request to GitHub. Raise this if some files don't stay ticked on very large pull requests.</p>
+      <input type="number" id="delayMs" step="50">
+    </details>
+
+    <p id="status" class="status" role="status" aria-live="polite"></p>
+
+    <footer>
+      <a href="https://github.com/ferdbags/test-tick" target="_blank" rel="noopener">Source and issues</a>
+      · Not affiliated with or endorsed by GitHub.
+    </footer>
+  </main>
+
+  <script src="../shared/rules.js"></script>
+  <script src="options.js"></script>
+</body>
+</html>

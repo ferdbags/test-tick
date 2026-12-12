@@ -1,0 +1,36 @@
+{
+  "manifest_version": 3,
+  "name": "Test Tick",
+  "version": "1.0.0",
+  "description": "Ticks the Viewed box on test files in GitHub pull requests, so you can review the production code first.",
+  "homepage_url": "https://github.com/ferdbags/test-tick",
+  "minimum_chrome_version": "102",
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "action": {
+    "default_title": "Test Tick: tick the test files on this pull request",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png"
+    }
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "commands": {
+    "_execute_action": {
+      "suggested_key": { "default": "Alt+Shift+V" },
+      "description": "Tick the test files on this pull request"
+    }
+  },
+  "options_ui": {
+    "page": "options/options.html",
+    "open_in_tab": true
+  },
+  "permissions": ["activeTab", "scripting", "storage"],
+  "optional_host_permissions": ["https://github.com/*"]
+}

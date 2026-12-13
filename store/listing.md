@@ -118,16 +118,16 @@ Tick all three certifications:
 
 ```
 1. Sign in to GitHub (any free account; the Viewed checkboxes only appear when signed in).
-2. Open the "Files changed" tab of any public pull request that changes test files, for example <PUBLIC PR URL WITH TEST FILES>.
+2. Open the "Files changed" tab of any public pull request that changes test files, for example https://github.com/cli/cli/pull/15100/files (10 files, 4 of them tests: revoke_test.go, refreshable_test.go, logout_test.go and default_test.go).
 3. Click the Test Tick toolbar icon (or press Alt+Shift+V). Test files are marked Viewed and a note in the bottom-right corner reports the count.
 4. Optional: in the extension's options, turn on "Run automatically", accept the github.com permission prompt, and open another pull request's files. Test Tick runs without a click.
 ```
 
-Replace `<PUBLIC PR URL WITH TEST FILES>` with a real pull request before submitting.
+The example is a merged pull request in the public GitHub CLI repository, so it stays put. It also works for the screenshots.
 
 ## Before you submit
 
 - [ ] Developer account registered on the personal Google account, 2-step verification on, registration fee paid, declared a **non-trader**.
-- [ ] `PRIVACY.md` is pushed to `master`, so the privacy policy URL resolves.
+- [x] `PRIVACY.md` is pushed to `master`, so the privacy policy URL resolves.
 - [ ] Zip rebuilt from the version being submitted. Bump `version` in `extension/manifest.json` for every later upload.
 - [ ] Screenshots added.

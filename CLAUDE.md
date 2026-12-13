@@ -10,15 +10,17 @@ The GitHub repo uses **SHA-256 object IDs**. A fresh clone works as normal, but 
 
 ## Commands
 
-No dependencies. Node 20+ for the tests, Python 3 with Pillow for the icons and packaging.
+No dependencies. Node 20+ for the tests, Python 3 with Pillow for the promo tile and packaging.
 
 ```sh
 npm test                                   # rule tests: node --test runs test/*.test.js
 node --test --test-name-pattern=PHP        # one test by name
-python tools/make-icons.py                 # redraw extension/icons/*.png and store/promo-tile-440x280.png
+python tools/make-icons.py                 # redraw store/promo-tile-440x280.png from extension/icons/icon128.png
 sh tools/package.sh                        # dist/test-tick-<version>.zip, manifest.json at the zip root
 python tools/fit-screenshot.py in.png store/screenshots/1-name.png   # size a store screenshot to 1280x800
 ```
+
+The icons in `extension/icons/` are hand-made, not generated: replace the PNGs directly (16, 32, 48 and 128 px), then rerun `make-icons.py` so the promo tile picks up the new 128 px logo.
 
 Git Bash on this machine has no `zip`, so `package.sh` uses `python -m zipfile`. Bump `version` in `extension/manifest.json` for every Web Store upload.
 

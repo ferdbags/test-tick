@@ -37,11 +37,11 @@ The rules live in [`extension/shared/rules.js`](extension/shared/rules.js).
 
 ## Development
 
-There are no dependencies. You need Node 20+ for the tests, and Python 3 with Pillow for the icons and packaging.
+There are no dependencies. You need Node 20+ for the tests, and Python 3 with Pillow for the promo tile and packaging.
 
 ```sh
 npm test                      # rule tests (node --test)
-python tools/make-icons.py    # redraw extension/icons/ and store/promo-tile-440x280.png
+python tools/make-icons.py    # redraw store/promo-tile-440x280.png from the 128 px icon
 sh tools/package.sh           # build dist/test-tick-<version>.zip for the Chrome Web Store
 ```
 

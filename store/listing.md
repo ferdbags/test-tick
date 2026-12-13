@@ -130,4 +130,4 @@ The example is a merged pull request in the public GitHub CLI repository, so it 
 - [ ] Developer account registered on the personal Google account, 2-step verification on, registration fee paid, declared a **non-trader**.
 - [x] `PRIVACY.md` is pushed to `master`, so the privacy policy URL resolves.
 - [ ] Zip rebuilt from the version being submitted. Bump `version` in `extension/manifest.json` for every later upload.
-- [ ] Screenshots added.
+- [x] Screenshots added.

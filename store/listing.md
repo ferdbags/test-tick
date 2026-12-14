@@ -84,6 +84,10 @@ Test Tick marks test files as "Viewed" on GitHub pull request pages, so reviewer
   ```
   When the user clicks the toolbar button or presses the keyboard shortcut, Test Tick needs temporary access to the current tab to find the pull request's test files and tick their Viewed boxes.
   ```
+- declarativeContent:
+  ```
+  Greys out the toolbar button except on GitHub pull request pages, where Test Tick can run. The browser matches the page address against a fixed pattern itself, so Test Tick never sees which pages the user visits.
+  ```
 - scripting:
   ```
   Injects Test Tick's own bundled script into the current pull request page (when the user clicks the button) and, if the user turns on auto-run, registers that script for GitHub pages. No remote code is used.

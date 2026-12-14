@@ -1,5 +1,6 @@
 /* Test Tick service worker.
    - Toolbar button and shortcut: inject the marker into the current tab (activeTab) and start a run.
+   - Button state: greyed out except on GitHub pull request pages, using declarativeContent.
    - Badge: shows each tab's result, reported back by the marker.
    - Auto-run: registers the content scripts on github.com while auto-run is on and the optional
      github.com permission is granted, and unregisters them otherwise. */
@@ -32,6 +33,26 @@ async function runInTab(tab) {
     flash(tab.id, '!', RED, `Test Tick couldn't run on this page: ${e.message}`);
   }
 }
+
+/* ---- button state ---- */
+
+// The button is disabled everywhere, and a declarativeContent rule enables it on any page of a
+// pull request. The browser matches the URL itself, so Test Tick never sees which pages are
+// visited. On a PR's other tabs (Conversation, Commits, Checks) the button stays enabled, so a
+// click there still gets the "open Files changed" hint from runInTab.
+async function syncButtonState() {
+  await chrome.action.disable();
+  await new Promise(resolve => chrome.declarativeContent.onPageChanged.removeRules(undefined, resolve));
+  chrome.declarativeContent.onPageChanged.addRules([{
+    conditions: [new chrome.declarativeContent.PageStateMatcher({
+      pageUrl: { originAndPathMatches: testTickRules.PR_PAGE },
+    })],
+    actions: [new chrome.declarativeContent.ShowAction()],
+  }]);
+}
+
+chrome.runtime.onInstalled.addListener(() => syncButtonState().catch(e => console.error('[Test Tick] button state:', e)));
+chrome.runtime.onStartup.addListener(() => syncButtonState().catch(e => console.error('[Test Tick] button state:', e)));
 
 /* ---- badge ---- */
 

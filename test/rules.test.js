@@ -98,3 +98,27 @@ test('prKey recognises both file views and nothing else', () => {
   assert.equal(rules.prKey('chrome://extensions'), null);
   assert.equal(rules.prKey('not a url'), null);
 });
+
+test('isPrPage enables the button on every page of a PR and nowhere else', () => {
+  assert.equal(rules.isPrPage('https://github.com/o/r/pull/12'), true);
+  assert.equal(rules.isPrPage('https://github.com/o/r/pull/12/files'), true);
+  assert.equal(rules.isPrPage('https://github.com/o/r/pull/12/changes?diff=split'), true);
+  assert.equal(rules.isPrPage('https://github.com/o/r/pull/12/commits'), true);
+  assert.equal(rules.isPrPage('https://github.com/o/r/pull/12#issuecomment-1'), true);
+  assert.equal(rules.isPrPage('https://github.com/o/r/pulls'), false);
+  assert.equal(rules.isPrPage('https://github.com/o/r/pull/abc'), false);
+  assert.equal(rules.isPrPage('https://github.com/o/r/pull/12x'), false);
+  assert.equal(rules.isPrPage('https://github.com/o/r'), false);
+  assert.equal(rules.isPrPage('https://gist.github.com/o/r/pull/12'), false);
+  assert.equal(rules.isPrPage('https://github.com.evil.example/o/r/pull/12'), false);
+  assert.equal(rules.isPrPage('http://github.com/o/r/pull/12'), false);
+  assert.equal(rules.isPrPage('chrome://extensions'), false);
+  assert.equal(rules.isPrPage('not a url'), false);
+});
+
+test('every PR files page is also a PR page', () => {
+  for (const url of ['https://github.com/o/r/pull/12/files', 'https://github.com/o/r/pull/12/changes',
+                     'https://github.com/o/r/pull/12/files/abc123?w=1#diff-x']) {
+    assert.ok(rules.prKey(url) && rules.isPrPage(url), url);
+  }
+});

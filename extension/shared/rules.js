@@ -97,6 +97,18 @@
 
   const PR_FILES_PATH = /^\/([^/]+)\/([^/]+)\/pull\/(\d+)\/(files|changes)(\/|$)/;
 
+  // Any page of a pull request on github.com, matched against origin + path (no query or
+  // fragment). The service worker hands this to declarativeContent, which uses RE2, so keep it
+  // to syntax that RE2 and JavaScript read the same way.
+  const PR_PAGE = '^https://github\\.com/[^/]+/[^/]+/pull/[0-9]+(/.*)?$';
+
+  // True on any page of a pull request: the toolbar button is enabled there.
+  function isPrPage(url) {
+    let u;
+    try { u = new URL(url); } catch { return false; }
+    return new RegExp(PR_PAGE).test(u.origin + u.pathname);
+  }
+
   // "host/owner/repo/123" for a PR's file list (classic /files or new /changes), otherwise null.
   function prKey(url) {
     let u;
@@ -108,7 +120,7 @@
 
   const api = {
     LANGUAGES, TEST_DIRS, DEFAULT_SETTINGS, MIN_DELAY_MS, MAX_DELAY_MS,
-    mergeSettings, compileExtra, buildMatcher, prKey,
+    mergeSettings, compileExtra, buildMatcher, prKey, PR_PAGE, isPrPage,
   };
   root.testTickRules = api;
   if (typeof module === 'object' && module.exports) module.exports = api;

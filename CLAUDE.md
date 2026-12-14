@@ -36,6 +36,8 @@ There are no browser tests. Check behaviour by hand: load `extension/` unpacked 
 
 Keep it free of ES module syntax and of `chrome.*` calls.
 
+**Button state.** `syncButtonState()` in `background.js` (on install and on startup) disables the action everywhere, then adds a `declarativeContent` rule with `ShowAction` that enables it on any page of a PR. The pattern is `PR_PAGE` in `shared/rules.js`, matched against origin + path; it is RE2 for `declarativeContent`, so keep it to syntax RE2 and JavaScript share, and `isPrPage()` tests it in Node. The button stays enabled on a PR's non-file tabs on purpose, so a click there still shows the "open Files changed" `?` hint.
+
 **Two ways the marker gets into a page.** Both load `shared/rules.js` and `content/marker.js` into the extension's isolated world, so `marker.js` can be loaded twice in one page. Its guard (`globalThis.testTick?.alive()`) keeps the first copy, unless an extension reload or update has left that copy orphaned.
 - **Button / shortcut** (`background.js`). The shortcut is bound to `_execute_action`, so it fires `action.onClicked` (there is no popup). `activeTab` allows `executeScript` with the files, then a second `executeScript` calls `testTick.run()` without waiting for it.
 - **Auto-run.**
@@ -62,7 +64,7 @@ The helpers:
 
 The run loop clicks one file, waits `delayMs` (each click is a GitHub request), looks the toggle up again by path, and restarts the sweep. `advance()` scrolls to pull in more files. The run stops after three sweeps that find no new paths, then restores the scroll position.
 
-**Permissions are deliberately minimal**: `activeTab`, `scripting`, `storage`, plus optional github.com access. With these, a default install shows no warning and Web Store review stays simple. Adding a permission means updating `PRIVACY.md` and the justifications in `store/listing.md`.
+**Permissions are deliberately minimal**: `activeTab`, `declarativeContent`, `scripting`, `storage`, plus optional github.com access. With these, a default install shows no warning and Web Store review stays simple. Adding a permission means updating `PRIVACY.md` and the justifications in `store/listing.md`.
 
 ## Testing a change by hand
 

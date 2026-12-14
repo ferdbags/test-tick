@@ -7,6 +7,8 @@ A Chrome extension that ticks GitHub's **Viewed** box on every test file in a pu
 - Runs only when you ask, from the toolbar button or <kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>V</kbd>, unless you switch on auto-run.
 - Collects nothing. See [PRIVACY.md](PRIVACY.md).
 
+**[Install from the Chrome Web Store](https://chromewebstore.google.com/detail/test-tick/gpdcfadgneoicgbnmbnbmncbbcjkkfgp).** It also works in Edge and Brave.
+
 Not affiliated with or endorsed by GitHub.
 
 ## Using it
@@ -48,6 +50,10 @@ sh tools/package.sh           # build dist/test-tick-<version>.zip for the Chrom
 To try the extension, go to `chrome://extensions` (or `edge://extensions`), turn on **Developer mode**, choose **Load unpacked**, and pick the `extension/` folder. After changing a file, click the extension's reload button, then reload the GitHub tab.
 
 GitHub has two layouts for a pull request's files: the classic `/files` page and the newer `/changes` page, which loads files as you scroll. Test changes on both.
+
+## Releasing
+
+Bump `version` in `extension/manifest.json` and merge to `master`. The Release workflow runs the tests, builds the zip, tags the commit `v<version>` and publishes a GitHub release with the zip attached. Then upload that zip to the Chrome Web Store by hand. Pull requests run the same tests and build, and attach the zip to the workflow run, but don't release.
 
 ## Licence
 

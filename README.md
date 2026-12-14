@@ -53,7 +53,7 @@ GitHub has two layouts for a pull request's files: the classic `/files` page and
 
 ## Releasing
 
-Bump `version` in `extension/manifest.json` and merge to `master`. The Release workflow runs the tests, builds the zip, tags the commit `v<version>` and publishes a GitHub release with the zip attached. Then upload that zip to the Chrome Web Store by hand. Pull requests run the same tests and build, and attach the zip to the workflow run, but don't release.
+Note each change under **Unreleased** in [CHANGELOG.md](CHANGELOG.md). To release, rename that heading to the new version and date, bump `version` in `extension/manifest.json` to match, and merge to `master`. The Release workflow runs the tests, builds the zip, tags the commit `v<version>` and publishes a GitHub release with the zip attached. Then upload that zip to the Chrome Web Store by hand. Pull requests run the same tests and build, and attach the zip to the workflow run, but don't release.
 
 ## Licence
 

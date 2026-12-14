@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Test Tick",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Ticks the Viewed box on test files in GitHub pull requests, so you can review the production code first.",
   "homepage_url": "https://github.com/ferdbags/test-tick",
   "minimum_chrome_version": "102",
@@ -31,6 +31,6 @@
     "page": "options/options.html",
     "open_in_tab": true
   },
-  "permissions": ["activeTab", "scripting", "storage"],
+  "permissions": ["activeTab", "declarativeContent", "scripting", "storage"],
   "optional_host_permissions": ["https://github.com/*"]
 }

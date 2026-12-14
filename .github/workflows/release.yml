@@ -1,0 +1,65 @@
+# Tests and packages the extension on every pull request and push to master.
+# On master, if the version in extension/manifest.json has no GitHub release yet,
+# it tags that commit v<version> and publishes a release with the zip attached.
+# So bumping the version is what makes a release; uploading to the Web Store stays manual.
+name: Release
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release-${{ github.ref }}
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      # The repository uses SHA-256 object IDs, so fetch with git directly rather than
+      # actions/checkout: the git init needs --object-format=sha256 (see CLAUDE.md).
+      - name: Check out
+        run: |
+          git init -q --object-format=sha256 .
+          git remote add origin "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY"
+          git fetch -q --depth 1 origin "$GITHUB_SHA"
+          git checkout -q FETCH_HEAD
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Test
+        run: npm test
+
+      - name: Package
+        id: package
+        run: |
+          sh tools/package.sh
+          echo "version=$(node -p "require('./extension/manifest.json').version")" >> "$GITHUB_OUTPUT"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: test-tick-${{ steps.package.outputs.version }}
+          path: dist/test-tick-${{ steps.package.outputs.version }}.zip
+
+      - name: Release a new version
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/master'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ steps.package.outputs.version }}
+        run: |
+          tag="v$VERSION"
+          if gh release view "$tag" --repo "$GITHUB_REPOSITORY" > /dev/null 2>&1; then
+            echo "$tag is already released; bump version in extension/manifest.json to release."
+            exit 0
+          fi
+          gh release create "$tag" "dist/test-tick-$VERSION.zip" \
+            --repo "$GITHUB_REPOSITORY" \
+            --target "$GITHUB_SHA" \
+            --title "Test Tick $VERSION" \
+            --generate-notes

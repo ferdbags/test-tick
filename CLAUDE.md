@@ -22,7 +22,7 @@ python tools/fit-screenshot.py in.png store/screenshots/1-name.png   # size a st
 
 The icons in `extension/icons/` are hand-made, not generated: replace the PNGs directly (16, 32, 48 and 128 px), then rerun `make-icons.py` so the promo tile picks up the new 128 px logo.
 
-Git Bash on this machine has no `zip`, so `package.sh` uses `python -m zipfile`. Bump `version` in `extension/manifest.json` for every Web Store upload.
+Git Bash on this machine has no `zip`, so `package.sh` uses `python -m zipfile`. Every PR adds a line under **Unreleased** in `CHANGELOG.md`, linking the PR. Bump `version` in `extension/manifest.json` for every Web Store upload, and rename **Unreleased** to that version and date in the same PR. Merging a new version to `master` makes `.github/workflows/release.yml` tag it `v<version>` and publish a GitHub release with the zip; the Web Store upload itself is manual. The workflow fetches with plain `git` so it can `git init --object-format=sha256` first (see above).
 
 There are no browser tests. Check behaviour by hand: load `extension/` unpacked (`chrome://extensions` or `edge://extensions`, Developer mode, Load unpacked), reload it after each change, then reload the GitHub tab. Chrome isn't installed on the dev machine; Edge is.
 
